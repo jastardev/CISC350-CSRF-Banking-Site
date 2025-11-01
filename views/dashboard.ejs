@@ -1,0 +1,54 @@
+<%- include('partials/header', { title: 'Dashboard - Banking App' }) %>
+
+<div class="balance-display">
+    <div class="label">Account Balance</div>
+    <div class="amount">$<%= user.balance.toFixed(2) %></div>
+</div>
+
+<div class="nav-links">
+    <a href="/dashboard" class="btn">Dashboard</a>
+    <a href="/transfer" class="btn">Transfer Money</a>
+</div>
+
+<h2 style="margin-top: 30px;">Recent Transactions</h2>
+
+<% if (transactions && transactions.length > 0) { %>
+<table class="transactions-table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% transactions.forEach(function(transaction) { %>
+        <tr>
+            <td><%= transaction.timestamp %></td>
+            <td>
+                <% if (transaction.from_user_id === user.id) { %>
+                    <span class="negative">Sent</span>
+                <% } else { %>
+                    <span class="positive">Received</span>
+                <% } %>
+            </td>
+            <td><%= transaction.from_username %></td>
+            <td><%= transaction.to_username %></td>
+            <td>
+                <% if (transaction.from_user_id === user.id) { %>
+                    <span class="negative">-$<%= transaction.amount.toFixed(2) %></span>
+                <% } else { %>
+                    <span class="positive">+$<%= transaction.amount.toFixed(2) %></span>
+                <% } %>
+            </td>
+        </tr>
+        <% }); %>
+    </tbody>
+</table>
+<% } else { %>
+<p style="color: #666; margin-top: 20px;">No transactions yet.</p>
+<% } %>
+
+<%- include('partials/footer') %>
